@@ -1,0 +1,33 @@
+<div class="users-header">
+  <h2>Users</h2>
+  <button
+    type="button"
+    [disabled]="!(canAddUser$ | async)"
+    (click)="openAddUserDialog()"
+  >
+    Add User
+  </button>
+</div>
+
+<table class="users-table">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Name</th>
+      <th>Active</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (u of users$ | async; track trackById($index, u)) {
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.name }}</td>
+      <td>
+        <button type="button" (click)="toggleActive(u)">
+          {{ u.active ? "Deactivate" : "Activate" }}
+        </button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>

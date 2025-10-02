@@ -1,0 +1,84 @@
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.users-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.users-header button {
+  appearance: none;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+.users-header button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+.users-header button:not(:disabled):hover {
+  background: #1e40af;
+}
+.users-header button:active {
+  transform: translateY(1px);
+}
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.users-table th,
+.users-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+.users-table th {
+  background: #f7f7f7;
+  text-align: left;
+}
+.users-table th:nth-child(3),
+.users-table td:nth-child(3) {
+  width: 140px;
+}
+.users-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+.users-table tbody tr:hover {
+  background: #eef2ff;
+}
+.users-table tbody button {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  width: 120px;
+  text-align: center;
+}
+.users-table tbody button:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.users-table {
+  display: table;
+}
+@media (max-width: 640px) {
+  .users-table {
+    display: block;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+  }
+}
